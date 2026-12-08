@@ -1,45 +1,70 @@
-# Profil Organisasi Kampus
+# Laporan Praktikum Pertemuan 2
 
-## Deskripsi
+## Profil Organisasi IMATIKA FT-KMUP
 
-Proyek ini merupakan halaman profil statis sederhana untuk **IMATIKA FT-KMUP Universitas Pancasila**. Struktur HTML mengikuti materi pertemuan 2: gambar, hyperlink, komentar, atribut, dan tiga jenis list.
+### Identitas
 
-## Struktur folder
+| Keterangan | Isi |
+|---|---|
+| Nama | Mochammad Jihan Isfalana |
+| NPM | 4525210110 |
+| Mata kuliah | Praktikum Desain Web A |
+| Pertemuan | 2, HTML lanjutan |
+
+### Deskripsi
+
+Proyek ini adalah halaman profil statis IMATIKA FT-KMUP Universitas Pancasila. Halaman memperkenalkan organisasi, program kegiatan, alur pendaftaran, informasi singkat, dan kontak. Praktik yang ditunjukkan meliputi gambar dengan teks alternatif, hyperlink, komentar HTML, atribut elemen, serta unordered list, ordered list, dan description list.
+
+### Struktur proyek
 
 ```text
 Tugas/
-├── html/
-│   └── index.html
 ├── css/
 │   └── style.css
-├── images/
-│   ├── siswa-formal.jpg
-│   └── siswa-berorganisasi.jpg
-└── README.md
+├── document/
+│   └── README.md
+├── html/
+│   └── index.html
+└── images/
+    ├── siswa-berorganisasi.jpg
+    └── siswa-formal.jpg
 ```
 
-## Cara menjalankan
+### Cara menjalankan
 
-Buka file `html/index.html` menggunakan browser. Tidak memerlukan server atau instalasi tambahan.
+Buka [`html/index.html`](../html/index.html) di browser. Halaman ini tidak membutuhkan server atau instalasi tambahan. Gaya halaman dimuat dari [`css/style.css`](../css/style.css).
 
-## Checklist tugas
+### Penerapan materi
 
-- Dua gambar tersedia dan masing-masing memiliki atribut `alt`.
-- Link anchor internal tersedia pada navigasi dan tombol halaman.
-- Link eksternal tersedia menuju Instagram.
-- Link `mailto` tersedia pada bagian kontak.
-- Tiga tipe list digunakan: `ol` untuk alur pendaftaran, `ul` untuk program kegiatan, dan `dl` untuk detail singkat organisasi.
-- Layout responsif sederhana untuk desktop dan mobile.
+- Dua gambar organisasi menggunakan atribut `alt` yang menjelaskan isi gambar.
+- Navigasi dan tautan kembali ke atas menggunakan anchor internal.
+- Tautan Instagram menjadi contoh hyperlink eksternal.
+- Tautan email menggunakan skema `mailto:`.
+- `ul` digunakan untuk program kegiatan, `ol` untuk alur pendaftaran, dan `dl` untuk informasi singkat.
+- Komentar HTML menandai bagian utama dokumen.
+- Atribut seperti `id`, `href`, `src`, `alt`, dan `width` digunakan pada elemen yang sesuai.
 
-## Ringkasan perubahan, masalah, dan solusi
+### Ringkasan perubahan, kendala, dan solusi
 
-Halaman ini disederhanakan agar sesuai dengan materi HTML lanjutan pada modul, kemudian disesuaikan menjadi profil organisasi kampus IMATIKA FT-KMUP Universitas Pancasila. Struktur utama menggunakan `header`, `nav`, `main`, `section`, dan `footer`. Dua gambar diberi atribut `src`, `alt`, dan `width` agar cara penggunaannya mudah dipahami. Navigasi internal memakai tanda `#`, link Instagram menjadi contoh URL eksternal, dan link email menggunakan skema `mailto:`. Ketiga jenis list diterapkan sesuai fungsinya: `ul` untuk program kegiatan, `ol` untuk urutan pendaftaran anggota, dan `dl` untuk detail organisasi. Tantangan yang ditemukan adalah isi awal masih menggunakan konteks OSIS dan sekolah. Solusinya, seluruh teks diganti menjadi konteks mahasiswa Teknik Informatika, kegiatan kampus, dan Universitas Pancasila. CSS tetap dibuat sederhana dengan warna yang jelas dan media query untuk layar kecil. Komentar HTML dipertahankan untuk menandai bagian penting kode. Dengan susunan ini, source code mudah dibaca dan tetap memenuhi syarat tugas praktikum.
+Halaman profil ini disusun sebagai latihan HTML lanjutan dengan konteks organisasi mahasiswa IMATIKA FT-KMUP Universitas Pancasila. Isi halaman mencakup pengenalan organisasi, program kegiatan, alur pendaftaran, informasi singkat, dan kontak. Struktur dokumen menggunakan elemen semantik seperti `header`, `nav`, `main`, `section`, dan `footer` agar bagian halaman mudah dikenali. Dua gambar disertai teks alternatif yang menjelaskan konteksnya. Navigasi menggunakan anchor menuju bagian di halaman yang sama, tautan Instagram menjadi contoh alamat eksternal, dan alamat email menggunakan `mailto:`. Jenis list dipilih berdasarkan isi: `ul` untuk kumpulan program, `ol` untuk langkah pendaftaran, dan `dl` untuk pasangan istilah dan keterangan. Salah satu kendala dalam penyesuaian konten adalah contoh awal masih memakai konteks OSIS dan sekolah. Solusinya adalah mengganti isi teks menjadi konteks organisasi mahasiswa tanpa mengubah tujuan latihan. CSS mengatur warna, jarak, ukuran gambar, dan tata letak dasar. Gambar dibatasi lebarnya agar tidak melampaui ruang tampilan. Komentar HTML tetap digunakan sebagai penanda bagian. Halaman ini bersifat statis dan tautan kontak belum terhubung ke sistem pendaftaran organisasi.
 
-## Catatan pembagian peran
+### Bukti hasil
 
-Tugas ini dikerjakan secara individu oleh **Mochammad Jihan Isfalana (4525210110)**:
+Sumber proyek: [`html/index.html`](../html/index.html) dan [`css/style.css`](../css/style.css).
 
-- Analisis studi kasus dan penyusunan konten: Mochammad Jihan Isfalana
-- Struktur HTML dan penerapan tiga tipe list: Mochammad Jihan Isfalana
-- Styling CSS responsif: Mochammad Jihan Isfalana
-- Penataan aset gambar dan dokumentasi README: Mochammad Jihan Isfalana
+#### Tampilan desktop
+
+![desktop](../images/desktop.png)
+
+#### Tampilan mobile
+
+![mobile](../images/mobile.png)
+
+### Pembagian peran
+
+Tugas dikerjakan secara individu oleh **Mochammad Jihan Isfalana (4525210110)**.
+
+- Analisis materi dan penyusunan konten
+- Pembuatan struktur HTML dan penerapan jenis list
+- Penyusunan CSS dan penataan gambar
+- Dokumentasi proyek
