@@ -47,12 +47,20 @@
         <span class="form-kicker">FORMULIR PENDAFTARAN</span>
         <h2 id="form-title">Daftar Voluntir</h2>
         <p>Lengkapi informasi berikut untuk bergabung sebagai relawan.</p>
-        <div class="required-note"><span>*</span> Wajib diisi</div>
+        <div class="required-note">
+          <span>*</span> Wajib diisi. Browser akan memberi notifikasi jika input
+          belum lengkap atau tidak valid.
+        </div>
       </div>
 
       <!-- Form ini merupakan antarmuka front-end. Endpoint perlu disesuaikan
            ketika aplikasi sudah memiliki backend untuk menerima pendaftaran. -->
       <form action="#" method="post" class="volunteer-form">
+        <p class="validation-summary" role="alert">
+          Form belum lengkap atau ada input yang tidak valid. Lengkapi field
+          bertanda * dan periksa kembali format input.
+        </p>
+
         <div class="form-section">
           <div class="section-heading">
             <span class="section-number">01</span>
@@ -69,11 +77,12 @@
               id="nama"
               name="nama"
               placeholder="Contoh: Aditya Pratama"
+              aria-describedby="nama-hint"
               minlength="3"
               maxlength="80"
               autocomplete="name"
               required>
-            <small>Masukkan nama sesuai identitas.</small>
+            <small id="nama-hint">Masukkan nama 3 sampai 80 karakter.</small>
           </div>
 
           <div class="form-group">
@@ -83,19 +92,22 @@
               id="telepon"
               name="telepon"
               placeholder="Contoh: 081234567890"
+              aria-describedby="telepon-hint"
               pattern="08[0-9]{8,11}"
               title="Nomor telepon harus diawali 08 dan terdiri dari 10 sampai 13 digit."
               minlength="10"
               maxlength="13"
               autocomplete="tel"
               required>
-            <small>Gunakan nomor aktif yang dapat dihubungi.</small>
+            <small id="telepon-hint">
+              Gunakan nomor aktif yang diawali 08 dan terdiri dari 10 sampai 13 digit.
+            </small>
           </div>
 
           <div class="form-group">
             <label for="domisili">Domisili / wilayah <span>*</span></label>
             <div class="select-wrap">
-              <select id="domisili" name="domisili" required>
+              <select id="domisili" name="domisili" aria-describedby="domisili-hint" required>
                 <option value="" selected disabled>Pilih wilayah domisili</option>
                 <option value="jakarta">DKI Jakarta</option>
                 <option value="bogor">Bogor</option>
@@ -105,6 +117,7 @@
                 <option value="luar-jabodetabek">Luar Jabodetabek</option>
               </select>
             </div>
+            <small id="domisili-hint">Pilih wilayah domisili. Field ini wajib diisi.</small>
           </div>
         </div>
 
@@ -119,6 +132,7 @@
 
           <fieldset class="form-group choice-group">
             <legend>Divisi relawan <span>*</span></legend>
+            <p class="field-description">Pilih satu divisi. Pilihan ini wajib diisi.</p>
             <div class="choice-grid">
               <label class="choice-card">
                 <input type="radio" name="divisi" value="logistik" required>
@@ -200,11 +214,14 @@
               id="motivasi"
               name="motivasi"
               rows="5"
+              aria-describedby="motivasi-hint"
               minlength="20"
               maxlength="500"
               placeholder="Ceritakan alasan dan harapanmu bergabung sebagai relawan..."
               required></textarea>
-            <small>Minimal 20 karakter dan maksimal 500 karakter.</small>
+            <small id="motivasi-hint">
+              Wajib diisi dengan 20 sampai 500 karakter.
+            </small>
           </div>
         </div>
 

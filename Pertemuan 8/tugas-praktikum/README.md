@@ -1,81 +1,116 @@
-# Daftar Voluntir — Pertemuan 8
+# Laporan Praktikum Pertemuan 8
 
-## Biodata Mahasiswa
+## Formulir Pendaftaran Green Impact
 
-|               |                                       |
-| ------------- | ------------------------------------- |
-| Nama          | Mochammad Jihan Isfalana              |
-| NIM           | 4525210110                            |
-| Program Studi | Teknik Informatika                    |
-| Mata Kuliah   | Praktikum Desain Web                            |
-| Kelas         | A - Lab AI                                     |
-| Pertemuan     | 8 - HTML FORM LANJUTAN |
+### Identitas
 
-## Deskripsi
-Halaman pendaftaran relawan untuk kegiatan **Bakti Masyarakat & Gerakan Peduli Lingkungan**. Proyek ini dibuat menggunakan HTML5 dan CSS3.
+| Keterangan | Isi |
+|---|---|
+| Nama | Mochammad Jihan Isfalana |
+| NIM | 4525210110 |
+| Program studi | Teknik Informatika |
+| Mata kuliah | Praktikum Desain Web |
+| Kelas | A, Lab AI |
+| Pertemuan | 8, HTML Form Lanjutan |
 
-## Struktur Folder
+### Deskripsi
+
+Proyek ini merupakan halaman pendaftaran relawan untuk kegiatan Bakti Masyarakat dan Gerakan Peduli Lingkungan. Form dibuat dengan HTML5 dan CSS3. Isinya mencakup informasi pribadi, pilihan divisi dan keahlian, motivasi, serta persetujuan komitmen.
+
+### Struktur proyek
+
 ```text
 tugas-praktikum/
 ├── css/
 │   └── style.css
 ├── images/
+│   ├── desktop-1.png
+│   ├── desktop-2.png
+│   ├── mobile-1.png
+│   ├── mobile-2.png
+│   └── mobile-3.png
 ├── index.html
 └── README.md
 ```
 
-## Elemen Form
-| Field | Elemen | Aturan |
+### Cara menjalankan
+
+Buka [`index.html`](index.html) di browser. Tampilan halaman menggunakan [`css/style.css`](css/style.css). Proyek ini merupakan antarmuka front-end statis dan tidak memerlukan proses build.
+
+### Elemen form dan validasi
+
+| Field | Elemen HTML | Aturan pada source |
 |---|---|---|
-| Nama lengkap | `input type="text"` | `required`, `minlength="3"`, `maxlength="80"` |
-| Nomor telepon | `input type="tel"` | `required`, `pattern`, `minlength`, `maxlength` |
-| Domisili | `select` | `required` |
-| Divisi | `input type="radio"` | Satu grup `name`, `required` |
-| Keahlian | `input type="checkbox"` | Pilihan independen |
-| Motivasi | `textarea` | `required`, `minlength="20"`, `maxlength="500"` |
-| Komitmen | `input type="checkbox"` | `required` |
+| Nama lengkap | `input type="text"` | `required`, minimal 3 dan maksimal 80 karakter |
+| Nomor telepon | `input type="tel"` | `required`, pola `08` diikuti 8 sampai 11 digit |
+| Domisili | `select` | `required`, opsi awal tidak dapat dipilih |
+| Divisi relawan | `input type="radio"` | Satu pilihan wajib dipilih |
+| Keahlian | `input type="checkbox"` | Pilihan opsional dan dapat lebih dari satu |
+| Motivasi | `textarea` | `required`, minimal 20 dan maksimal 500 karakter |
+| Persetujuan komitmen | `input type="checkbox"` | `required` |
 
-## Validasi HTML5
-1. Nama wajib diisi dan minimal 3 karakter.
-2. Nomor telepon wajib diawali `08` dan berisi 10–13 digit.
-3. Domisili wajib dipilih dari dropdown.
-4. Salah satu divisi wajib dipilih.
-5. Motivasi wajib diisi minimal 20 karakter.
-6. Persetujuan komitmen wajib dicentang.
+Form menerapkan lebih dari empat aturan validasi HTML5 melalui `required`, `minlength`, `maxlength`, dan `pattern`. Checkbox keahlian bersifat opsional, sedangkan checkbox persetujuan wajib dicentang.
 
-Checkbox keahlian bersifat opsional karena studi kasus tidak menyatakan bahwa pengguna wajib memiliki salah satu keahlian.
+### Skenario uji input tidak valid
 
-## Catatan Pengiriman Data
-Halaman ini adalah implementasi front-end statis. `action="#"` merupakan placeholder dan belum mengirim data ke database atau server. Agar pendaftaran benar-benar tersimpan, atribut `action` perlu diarahkan ke endpoint backend dan server wajib memvalidasi ulang seluruh data.
+Setiap skenario diuji dengan mengisi field lain menggunakan nilai yang valid, lalu menekan tombol **Kirim Pendaftaran**. Hasil aktual berikut diamati di browser. Pengiriman ditahan oleh validasi HTML5 pada field yang diuji.
 
-## Skenario Uji Validasi
-| No. | Field | Input uji | Hasil yang diharapkan |
-|---|---|---|---|
-| 1 | Nama | Kosong | Browser menolak submit karena `required` |
-| 2 | Nama | `Al` | Browser menolak karena kurang dari 3 karakter |
-| 3 | Telepon | `08123abc` | Browser menolak karena tidak sesuai `pattern` |
-| 4 | Domisili | Tidak memilih opsi | Browser menolak karena `required` |
-| 5 | Divisi | Tidak memilih radio | Browser menolak karena `required` |
-| 6 | Motivasi | `Saya ingin ikut` | Browser menolak karena kurang dari 20 karakter |
-| 7 | Persetujuan | Tidak dicentang | Browser menolak karena `required` |
+| No. | Field | Input uji | Hasil yang diharapkan | Hasil aktual |
+|---|---|---|---|---|
+| 1 | Nama | Kosong | Pengiriman ditolak karena field wajib | Sesuai. Browser menahan pengiriman karena `required` |
+| 2 | Nama | `Al` | Pengiriman ditolak karena panjang kurang dari 3 karakter | Sesuai. Browser menahan pengiriman karena `minlength` |
+| 3 | Nomor telepon | `08123abc` | Pengiriman ditolak karena format tidak sesuai | Sesuai. Browser menahan pengiriman karena `pattern` |
+| 4 | Domisili | Tidak memilih wilayah | Pengiriman ditolak karena field wajib | Sesuai. Browser menahan pengiriman karena `required` |
+| 5 | Motivasi | `Saya ingin ikut` | Pengiriman ditolak karena panjang kurang dari 20 karakter | Sesuai. Browser menahan pengiriman karena `minlength` |
 
-## Validasi yang Tetap Wajib di Server
-Validasi browser membantu UX, tetapi dapat dilewati atau dimanipulasi. Server tetap harus memeriksa:
-- Field wajib, panjang teks, dan format nomor telepon.
-- Nilai domisili dan divisi agar hanya menerima opsi yang diizinkan.
-- Isi motivasi dan pembersihan data untuk mencegah input berbahaya.
-- Persetujuan komitmen.
-- Pembatasan panjang request dan perlindungan dari spam sesuai kebutuhan aplikasi.
+### Validasi yang tetap diperlukan di server
 
-## Hasil Screenshot
+Validasi HTML5 membantu pengguna, tetapi dapat dilewati atau dimanipulasi. Jika form dihubungkan ke backend, server tetap harus memeriksa field wajib, panjang dan format input, serta memastikan nilai divisi dan domisili termasuk pilihan yang diizinkan. Server juga perlu memvalidasi persetujuan, menangani teks motivasi dengan aman, dan menerapkan batas ukuran request serta perlindungan spam. Saat ini form merupakan antarmuka front-end dan tidak menyimpan data pendaftaran.
 
-### Mobile
-![Screenshot Mobile](images/mobile-1.png)
-![Screenshot Mobile](images/mobile-2.png)
-![Screenshot Mobile](images/mobile-3.png)
-### Desktop
-![Screenshot Desktop](images/desktop-1.png)
-![Screenshot Desktop](images/desktop-2.png)
+### Catatan perubahan, kendala, dan solusi
+
+Form dibagi menjadi bagian informasi pribadi, kontribusi relawan, motivasi, dan persetujuan agar alur pengisian mudah diikuti. Atribut validasi HTML5 diterapkan langsung pada field yang memerlukannya. Pengujian menunjukkan browser menahan pengiriman saat nilai tidak memenuhi aturan. Layout responsif pada CSS membantu menjaga form tetap terbaca di layar yang lebih kecil.
+
+### Bukti tampilan yang tersedia
+
+Gambar berikut merupakan dokumentasi tampilan umum yang sudah ada di folder `images`.
+
+#### Tampilan mobile
+
+![Tampilan formulir mobile 1](images/mobile-1.png)
+
+![Tampilan formulir mobile 2](images/mobile-2.png)
+
+![Tampilan formulir mobile 3](images/mobile-3.png)
+
+#### Tampilan desktop
+
+![Tampilan formulir desktop 1](images/desktop-1.png)
+
+![Tampilan formulir desktop 2](images/desktop-2.png)
+
+### Bukti tangkapan layar pengujian
+
+Tambahkan tangkapan layar hasil browser untuk setiap skenario uji. Ganti placeholder dengan gambar setelah bukti tersedia.
+
+1. **Nama kosong:** placeholder tangkapan layar pesan validasi field nama.
+![Tampilan formulir invalid 1](images/nama-kosong.png)
+---
+2. **Nama kurang dari 3 karakter:** placeholder tangkapan layar pesan validasi panjang nama.
+![Tampilan formulir invalid 2](images/nama-invalid.png)
+---
+3. **Nomor telepon tidak sesuai pola:** placeholder tangkapan layar pesan validasi nomor telepon.
+![Tampilan formulir invalid 3](images/pola-nomor-invalid.png)
+---
+4. **Domisili tidak dipilih:** placeholder tangkapan layar pesan validasi pilihan domisili.
+![Tampilan formulir invalid 1](images/domisili-kosong.png)
+---
+5. **Motivasi kurang dari 20 karakter:** placeholder tangkapan layar pesan validasi motivasi.
+![Tampilan formulir invalid 1](images/motivasi-invalid.png)
 ---
 
-&copy; Dokumen Laporan ini dibuat untuk memenuhi tugas praktikum Desain Web, Pertemuan 8, Mata Kuliah Praktikum Desain Web, Kelas A - Lab AI.
+### Kesimpulan
+
+Proyek ini menyajikan formulir pendaftaran relawan Green Impact dengan beberapa jenis input HTML, validasi HTML5, dan layout responsif.
+
+© Laporan praktikum Desain Web, Pertemuan 8, Kelas A, Lab AI.

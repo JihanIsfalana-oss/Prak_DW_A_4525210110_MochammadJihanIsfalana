@@ -310,6 +310,21 @@ textarea {
   margin-bottom: 20px;
 }
 
+.validation-summary {
+  display: none;
+  margin: 20px 0 0;
+  padding: 12px 14px;
+  border: 1px solid #e8b6aa;
+  border-radius: 9px;
+  background: #fff4f1;
+  color: #8d3327;
+  font-size: 12px;
+}
+
+.volunteer-form:has(:user-invalid) .validation-summary {
+  display: block;
+}
+
 .form-group > label,
 .choice-group legend {
   display: block;
@@ -345,6 +360,14 @@ textarea {
 .form-group textarea:focus {
   border-color: #6e9677;
   box-shadow: 0 0 0 3px rgba(110, 150, 119, 0.13);
+}
+
+.form-group input[type="text"]:user-invalid,
+.form-group input[type="tel"]:user-invalid,
+.form-group select:user-invalid,
+.form-group textarea:user-invalid {
+  border-color: #c45d48;
+  box-shadow: 0 0 0 3px rgba(196, 93, 72, 0.12);
 }
 
 .form-group small,
