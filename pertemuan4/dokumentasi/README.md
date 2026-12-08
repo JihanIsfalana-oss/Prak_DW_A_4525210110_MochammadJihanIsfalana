@@ -1,52 +1,71 @@
-# Tugas Praktikum — Responsive Web Design
+# Laporan Praktikum Pertemuan 4
 
-```Identitas
-NAMA: Mochammad Jihan Isfalana
-NPM: 4525210110
-Mata Kuliah: Prak. Desain Web A
+## Portofolio Mahasiswa dengan CSS Eksternal
+
+### Identitas
+
+| Keterangan | Isi |
+|---|---|
+| Nama | Mochammad Jihan Isfalana |
+| NPM | 4525210110 |
+| Mata kuliah | Praktikum Desain Web A |
+| Pertemuan | 4, CSS eksternal dan layout responsif |
+
+### Deskripsi
+
+Proyek ini adalah halaman portofolio mahasiswa yang dibuat dengan HTML dan CSS eksternal. Konten terdiri dari header navigasi, hero, tentang saya, tiga kartu proyek, kontak, dan footer. Halaman menerapkan box model, class, ID, Flexbox, efek hover, header sticky, serta media query.
+
+### Struktur proyek
+
+```text
+pertemuan4/
+├── css/
+│   └── style.css
+├── dokumentasi/
+│   └── README.md
+├── images/
+│   ├── Apple 2026 MacBook Pro Laptop with Apple M5 Pro chip.jpg
+│   ├── hasil.png
+│   ├── hasil1.png
+│   ├── iPhone 13 pro max.jpg
+│   └── lenovo.jpg
+└── index.html
 ```
 
-## Deskripsi
+### Cara menjalankan
 
-Project ini merupakan tugas praktikum pembuatan halaman profil/portofolio mahasiswa menggunakan **HTML5 dan CSS**.
+Buka [`index.html`](../index.html) di browser. File tersebut memuat stylesheet eksternal [`css/style.css`](../css/style.css). Tidak diperlukan proses build.
 
-Halaman dibuat dengan menerapkan beberapa konsep dasar CSS yang telah dipelajari, yaitu:
+### Penerapan materi
 
-- Box Model
-- Class dan ID Selector
-- Flexbox
-- Responsive Web Design
-- Media Query
-- Hover Effect
-- Sticky Header
-- External CSS
+- File CSS ditautkan secara eksternal dari HTML.
+- Class yang dapat digunakan kembali mencakup `.container` dan `.section`.
+- ID digunakan sebagai tujuan navigasi antarbagian.
+- Box model diterapkan pada kartu proyek, termasuk `padding`, `border`, dan `box-sizing`.
+- Flexbox mengatur header, hero, navigasi, dan kumpulan kartu proyek.
+- Header menggunakan `position: sticky`.
+- Tombol dan kartu proyek memiliki efek hover.
+- Media query `max-width: 768px` mengubah susunan header, hero, dan kartu untuk layar lebih kecil.
 
-Project ini dibuat dalam bentuk halaman portofolio sederhana yang terdiri dari bagian Header, Hero, Tentang Saya, Project, Kontak, dan Footer.
+### Catatan perubahan, kendala, dan solusi
 
----
+Portofolio disusun menjadi beberapa bagian yang dapat dijangkau melalui tautan navigasi. Layout desktop menggunakan Flexbox untuk menyusun teks hero berdampingan dengan gambar serta menempatkan kartu proyek dalam baris yang dapat membungkus. Pada lebar layar maksimal 768 piksel, header dan hero beralih ke susunan vertikal, sedangkan kartu proyek menggunakan lebar penuh. Pengaturan tersebut menangani ruang horizontal yang lebih terbatas pada layar kecil. Gaya tombol dan kartu memberikan umpan balik visual saat pointer diarahkan ke elemen. Tidak ada proses pengiriman formulir atau interaksi JavaScript pada proyek ini. File gambar yang ada digunakan untuk gambar hero dan kartu proyek.
 
-## Tujuan
+### Hasil tampilan
 
-Tujuan dari pembuatan project ini adalah:
+#### Desktop
 
-1. Memahami penggunaan struktur HTML5.
-2. Memisahkan HTML dan CSS menggunakan external stylesheet.
-3. Menerapkan konsep Box Model pada elemen halaman.
-4. Menggunakan class yang dapat digunakan kembali (reusable).
-5. Mengatur layout menggunakan Flexbox.
-6. Membuat tampilan responsive menggunakan Media Query.
-7. Menerapkan efek hover pada tombol dan kartu project.
-8. Membuat navigasi dengan posisi sticky.
-9. Membuat tampilan portofolio yang lebih rapi dan modern.
+![Tampilan portofolio desktop](../images/hasil.png)
 
----
+#### Tampilan responsif yang tersedia
 
-## Hasil Screenshot
+![Tampilan responsif dari dokumentasi proyek](../images/hasil1.png)
 
-### Desktop
+#### Mobile
 
-![alt text](../images/hasil.png)
+![mobile preview](../images/mobile.png)
 
-### Media Responsive (Misal Tablet)
+### Bukti source code
 
-![alt text](../images/hasil1.png)
+- [HTML](../index.html)
+- [CSS](../css/style.css)
